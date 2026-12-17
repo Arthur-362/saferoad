@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Вход для администратора — SafeRoad AI</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/static/style.css">
+<script>try{var t=localStorage.getItem("saferoad-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<div class="login-wrap">
+  <main class="login">
+    <div id="logo"></div>
+    <h1>Вход для администратора</h1>
+    <p class="muted">Панель управления данными, хранилищем и моделью ИИ. Посетителям сайта она не нужна — для просмотра статистики вход не требуется.</p>
+    <form id="form" autocomplete="on">
+      <div class="field"><label for="u">Логин</label><input type="text" id="u" name="username" value="admin" autocomplete="username" required></div>
+      <div class="field"><label for="p">Пароль</label><input type="password" id="p" name="password" autocomplete="current-password" required autofocus></div>
+      <div id="err" role="alert"></div>
+      <button class="btn primary" type="submit" id="go" style="width:100%;padding:12px">Войти</button>
+    </form>
+    <p style="margin:18px 0 0;text-align:center"><a href="/" class="small">← Вернуться на сайт</a></p>
+  </main>
+</div>
+<script src="/static/common.js"></script>
+<script>
+$("logo").innerHTML = LOGO;
+$("form").addEventListener("submit", async (e) => {
+  e.preventDefault(); $("err").innerHTML = "";
+  const b = $("go");
+  await withBusy(b, "Проверяю…", async () => {
+    try { await postJSON("/api/auth/login", { username: $("u").value, password: $("p").value }); location.reload(); }
+    catch (err) { $("err").innerHTML = callout(err.message, "err"); $("p").select(); }
+  });
+});
+</script>
+</body>
+</html>

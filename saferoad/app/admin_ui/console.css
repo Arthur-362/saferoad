@@ -1,0 +1,12 @@
+/* Стили, нужные только панели администратора (отдаётся после входа). */
+.sys-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin-bottom:18px}
+.sys{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column;gap:6px}
+.sys-h{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.sys-h .icon{width:18px;height:18px;color:var(--brand)}
+.sys-h .dot{margin-left:auto}
+.sys b.big{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.sys .more{margin-top:auto;padding-top:8px;font-size:13px;font-weight:600}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:800px){.roles{grid-template-columns:1fr}}
+.sql-editor{min-height:190px}
+.metric-table td:first-child{color:var(--ink-2)}

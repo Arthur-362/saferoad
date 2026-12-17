@@ -1,0 +1,21 @@
+# Cassandra для учебного проекта:  docker compose up -d cassandra   (готова через ~1–2 минуты)
+# Проверка: docker compose exec cassandra cqlsh -e "DESCRIBE KEYSPACES"
+services:
+  cassandra:
+    image: cassandra:5.0
+    container_name: saferoad-cassandra
+    ports:
+      - "127.0.0.1:9042:9042"      # только локальный доступ
+    environment:
+      CASSANDRA_CLUSTER_NAME: saferoad
+      MAX_HEAP_SIZE: 512M
+      HEAP_NEWSIZE: 128M
+    volumes:
+      - cassandra_data:/var/lib/cassandra
+    healthcheck:
+      test: ["CMD-SHELL", "cqlsh -e 'describe keyspaces' || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+volumes:
+  cassandra_data:

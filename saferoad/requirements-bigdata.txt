@@ -1,0 +1,5 @@
+-r requirements.txt
+pyspark>=3.5,<4.4
+pg8000>=1.30
+cassandra-driver>=3.29     # для слоя Cassandra (сам сервер: docker compose up -d cassandra)
+pandas>=2.0,<3             # PySpark пока не полностью поддерживает pandas 3

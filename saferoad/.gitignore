@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+data/saferoad.db
+data/saferoad.log
+data/models/
+data/raw/
+data/h2/
+data/big/
+data/.admin_password
+data/.secret_key

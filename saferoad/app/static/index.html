@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SafeRoad AI — платформа анализа дорожно-транспортных происшествий: статистика, карта, прогноз и зоны внимания.">
+<title>SafeRoad AI — анализ ДТП</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="/static/style.css?v=2">
+<script>try{var t=localStorage.getItem("saferoad-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" aria-label="Навигация">
+    <a class="brand" href="#/home" id="brand"></a>
+    <nav class="nav" id="nav" aria-label="Разделы сайта"></nav>
+    <div class="side-foot">
+      <a href="/admin" id="admin-link"></a>
+      <p class="side-note">Учебный проект. Не является источником официальных предупреждений.</p>
+    </div>
+  </aside>
+  <div class="scrim"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="btn ghost icon-btn burger" data-burger aria-label="Открыть меню"></button>
+      <div class="grow crumb" id="crumb"></div>
+      <span class="pill" id="ds-pill" hidden style="background:var(--brand-50);color:var(--brand);border-color:var(--brand-100)"></span>
+      <button class="btn icon-btn" id="theme-btn"></button>
+    </header>
+    <main class="content" id="view" tabindex="-1" aria-live="polite"></main>
+    <footer class="footer">SafeRoad AI — учебный прототип анализа исторических данных о ДТП. Результаты моделей — оценки по прошлым данным, а не прогноз конкретной аварии.</footer>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script src="/static/common.js"></script>
+<script src="/static/app.js?v=2"></script>
+</body>
+</html>
